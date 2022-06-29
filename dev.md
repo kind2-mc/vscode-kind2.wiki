@@ -1,3 +1,9 @@
+### Setup
+To setup the extension for first time use, run the following command:
+```bash
+./configure.sh
+```
+This will install Z3, Kind, the language server for Kind, and the interpreter.
 There are several development workflows depending on which component of the
 extension should be modified. The steps to follow after modifying each tool is
 mentioned below.
