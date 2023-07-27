@@ -34,28 +34,34 @@ should open a new window of VS Code with extension enabled.
 5. Add the following debug configurations to `.vscode/launch.json` in the server workspace:
     ```json
     {
-        "type": "java",
-        "name": "Launch Main",
-        "request": "launch",
-        "mainClass": "edu.uiowa.kind2.lsp.Main",
-        "projectName": "kind2-language-server",
-        "args": [
-            "23555"
-        ]
+      "version": "0.2.0",
+      "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Main",
+            "request": "launch",
+            "mainClass": "edu.uiowa.kind2.lsp.Main",
+            "projectName": "kind2-language-server",
+            "args": [
+                "23555"
+            ]
+        }
+      ]
     }
     ```
-6. From the server workspace, press `F5` to run the Java debugger.
+6. From the server workspace in a Java file, press `F5` to run the Java debugger (a Java debugger is included in extensions such as [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)).
 7. Reproduce the steps that trigger the breakpoint.
-8. Restore lines 58-59 of `src/extension.ts`:
-    ```diff
-    // Create the language client and start the client.
-    client = new LanguageClient(
-      'vscode-kind2',
-      'Kind 2',
-    - // serverOptions,
-    - connectToTCPServer(),
-    + serverOptions,
-    + // connectToTCPServer(),
-      clientOptions
-    );
-    ```
+
+After you finish debugging, restore lines 58-59 of `src/extension.ts`:
+```diff
+// Create the language client and start the client.
+client = new LanguageClient(
+  'vscode-kind2',
+  'Kind 2',
+- // serverOptions,
+- connectToTCPServer(),
++ serverOptions,
++ // connectToTCPServer(),
+  clientOptions
+);
+```
